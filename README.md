@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+# Looker CORS OAuth Simple React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a simple React application demonstrating how to authenticate against the Looker API using the [CORS OAuth flow](https://cloud.google.com/looker/docs/api-cors-oauth). It uses the Looker TypeScript SDK to handle the authentication process entirely on the client-side, without needing a backend server to proxy requests.
 
-## Available Scripts
+## Getting Started
 
-In the project directory, you can run:
+Follow these steps to get the application running locally against your Looker instance.
 
-### `npm start`
+### Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+*   Node.js and npm
+*   A Looker instance
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. Clone and Install Dependencies
 
-### `npm test`
+First, clone the repository and install the necessary npm packages.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone <repository-url>
+cd looker-oauth-simple
+npm install
+```
 
-### `npm run build`
+### 2. Configure the Looker OAuth Application
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Before you can authenticate, you must register this application with your Looker instance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1.  **Register the App**: Follow the documentation to register an OAuth client application. You can use the Looker API Explorer for this.
+    *   `client_guid`: You can use `looker-oauth-app` or any other unique string. This will be your `REACT_APP_LOOKER_CLIENT_ID`.
+    *   `display_name`: A user-friendly name, e.g., "React CORS Demo".
+    *   `description`: A brief description for the user consent screen.
+2.  **Set the Redirect URI**: Set the `redirect_uri`. For this local development setup, it **must** be:
+    ```
+    https://localhost:3000/callback
+    ```
+    *Note: The OAuth flow requires HTTPS, so `http://` will not work.*
+3.  **Enable CORS**: Ensure your React application's origin (`https://localhost:3000`) is added to your Looker instance's Embedded Domain Allowlist.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Configure Environment Variables
 
-### `npm run eject`
+This project uses environment variables to store your Looker instance details.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1.  Copy the example environment file:
+    ```bash
+    cp .env.example .env
+    ```
+2.  Open the newly created `.env` file and fill in the values:
+    *   `REACT_APP_LOOKER_BASE_URL`: The base URL of your Looker instance (e.g., `https://mycompany.looker.com`).
+    *   `REACT_APP_LOOKER_API_URL`: The API URL of your Looker instance (e.g., `https://mycompany.looker.com:19999` or `https://mycompany.looker.com:443`).
+    *   `REACT_APP_LOOKER_CLIENT_ID`: The `client_guid` you used when registering the OAuth application in the previous step.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 4. Run the Application
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Run the application in development mode. The `HTTPS=true` flag is required for the browser's cryptography APIs to function correctly.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+HTTPS=true npm start
+```
 
-## Learn More
+Your browser should open to `https://localhost:3000`. You can now test the login flow.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
