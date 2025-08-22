@@ -1,6 +1,6 @@
 # Looker CORS OAuth Simple React App
 
-This project is a simple React application demonstrating how to authenticate against the Looker API using the [CORS OAuth flow](https://cloud.google.com/looker/docs/api-cors-oauth). It uses the Looker TypeScript SDK to handle the authentication process entirely on the client-side, without needing a backend server to proxy requests.
+This project is a simple React application demonstrating how to authenticate against the Looker API using the [CORS OAuth flow](https://cloud.google.com/looker/docs/api-cors). It uses the Looker TypeScript SDK to handle the authentication process entirely on the client-side, without needing a backend server to proxy requests.
 
 ## Getting Started
 
